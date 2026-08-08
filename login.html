@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Little Stars</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+            background: radial-gradient(circle at top right, rgba(244,180,0,0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(43,29,19,0.1), transparent),
+                        var(--bg-color);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 580px; /* Increased for better desktop look */
+            padding: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 40px;
+            padding: 60px; /* More padding for desktop */
+            box-shadow: 0 40px 100px rgba(0,0,0,0.12);
+            position: relative;
+            z-index: 2;
+        }
+
+        [data-theme="dark"] .auth-card {
+            background: rgba(26, 18, 13, 0.8);
+            border-color: rgba(253, 239, 214, 0.15);
+            color: #fff;
+        }
+
+        /* Password Group Styling */
+        .password-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0;
+            bottom: 5px; /* Aligned with input line */
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 5px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px rgba(244, 180, 0, 0.4);
+        }
+
+        .password-toggle i {
+            font-size: 1.25rem;
+        }
+
+        .auth-title { 
+            font-family: 'Poppins', sans-serif; 
+            font-weight: 800; 
+            margin-bottom: 12px;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .form-input-group {
+            position: relative;
+            margin-bottom: 28px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .form-input-group.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: var(--transition-smooth);
+        }
+
+        .form-control {
+            background: transparent !important;
+            border: none;
+            border-bottom: 2px solid var(--border-color);
+            border-radius: 0;
+            padding: 12px 0;
+            color: var(--text-color) !important;
+            transition: var(--transition-base);
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-bottom-color: var(--primary-gold);
+        }
+
+        .auth-toggles {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-login-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 30px 0;
+            color: var(--text-muted);
+        }
+
+        .social-login-divider::before,
+        .social-login-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .social-login-divider span {
+            padding: 0 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .social-login-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            font-weight: 600;
+            transition: var(--transition-base);
+            font-size: 0.9rem;
+        }
+
+        .social-btn:hover {
+            background: var(--hover-overlay);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .social-btn {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+
+        .auth-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--primary-gold);
+            filter: blur(150px);
+            opacity: 0.12;
+            z-index: 1;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                max-width: 450px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .auth-card {
+                padding: 40px 24px !important;
+                border-radius: 32px;
+            }
+            .auth-title {
+                font-size: 1.8rem;
+            }
+            .auth-toggles {
+                top: 16px;
+                right: 16px;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-glow" style="top: -100px; right: -100px;"></div>
+    <div class="auth-glow" style="bottom: -100px; left: -100px;"></div>
+
+    <div class="auth-toggles">
+        <button class="theme-toggle" title="Toggle Theme">
+            <i class="bi bi-moon-fill"></i>
+        </button>
+        <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+            <i class="bi bi-arrow-left-right"></i>
+        </button>
+    </div>
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <div class="text-center mb-5">
+                <a href="index.html" class="brand-logo justify-content-center mb-4">
+                    <i class="bi bi-backpack text-gold"></i> Little Stars
+                </a>
+                <h2 class="auth-title">Welcome Back</h2>
+                <p class="text-muted small">Access your Parent Portal.</p>
+            </div>
+
+            <form action="dashboard.html">
+                <div class="form-input-group" id="input-1">
+                    <label class="form-label small text-muted text-uppercase fw-bold">Email Address</label>
+                    <input type="email" class="form-control" placeholder="parent@littlestars.edu" required>
+                </div>
+                <div class="form-input-group" id="input-2">
+                    <label class="form-label small text-muted text-uppercase fw-bold mb-1">Password</label>
+                    <div class="password-group">
+                        <input type="password" id="password" class="form-control w-100" placeholder="••••••••" required>
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2 mb-0">
+                        <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="remember">
+                        <label class="form-check-label small" for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="auth-link small">Forgot Password</a>
+                    </div>
+                </div>
+
+                <div class="form-input-group" id="input-3">
+                    <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold text-uppercase">Sign In to Portal</button>
+                </div>
+
+                <div class="social-login-divider">
+                    <span>Or continue with</span>
+                </div>
+
+                <div class="social-login-options">
+                    <button type="button" class="social-btn">
+                        <i class="bi bi-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn">
+                        <i class="bi bi-apple"></i> Apple
+                    </button>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="small text-muted mb-0">Don't have an account? <a href="register.html" class="auth-link">Create Account</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Password Toggle Logic
+        const togglePassword = document.querySelector('#togglePassword');
+        const passwordInput = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle icon
+            const icon = this.querySelector('i');
+            icon.classList.toggle('bi-eye');
+            icon.classList.toggle('bi-eye-slash');
+            
+            // Add subtle glow effect on toggle
+            this.style.color = type === 'text' ? 'var(--primary-gold)' : 'var(--text-muted)';
+        });
+
+        // Staggered Reveal
+        window.addEventListener('load', () => {
+            const inputs = document.querySelectorAll('.form-input-group');
+            inputs.forEach((input, index) => {
+                setTimeout(() => {
+                    input.classList.add('revealed');
+                }, 300 + (index * 150));
+            });
+        });
+    </script>
+</body>
+</html>

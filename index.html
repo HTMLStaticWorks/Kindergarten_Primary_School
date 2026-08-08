@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Stars | Kindergarten & Primary School</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <meta name="description" content="Little Stars - A welcoming kindergarten and primary school offering an excellent curriculum, engaging classrooms, and a comprehensive parent portal.">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* HERO OVERHAUL: HOME 1 (Unique & High-Visibility) */
+        .hero-1 {
+            background-image: url('assets/images/index_hero.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 0;
+            overflow: hidden;
+        }
+
+        .hero-1 .container {
+            width: 100% !important;
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
+        }
+
+
+        @media (max-width: 991px) {
+            .hero-1 {
+                padding-top: 100px;
+                padding-bottom: 60px;
+                height: auto;
+                min-height: 100vh;
+            }
+        }
+
+
+        /* Full Transparency: Raw Background Reveal */
+        .hero-1::before {
+            display: none;
+        }
+
+        .hero-tech-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--primary-gold) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: 2;
+        }
+
+        .hero-content { position: relative; z-index: 10; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+
+        /* Unique: Mission Status Pill */
+        .mission-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00FF88;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00FF88;
+            animation: pulse-green 2s infinite;
+        }
+
+        .status-text {
+            color: #FFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        @keyframes pulse-green {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Fixed: Ensure floating stars do not interfere with flex layout */
+        .floating-star {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            pointer-events: none;
+            color: var(--primary-gold);
+            opacity: 0.3;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 4.8rem);
+            font-weight: 600;
+            line-height: 1.05;
+            margin-bottom: 32px;
+            letter-spacing: -2px;
+        }
+        
+        .glass-hover {
+            transition: var(--transition-base);
+        }
+        .glass-hover:hover {
+            background: var(--primary-gold) !important;
+            color: var(--secondary-brown) !important;
+            border-color: var(--primary-gold) !important;
+            box-shadow: 0 10px 30px rgba(244, 180, 0, 0.3);
+        }
+
+        /* Program Cards Hover Animation */
+        .program-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid var(--border-color) !important;
+        }
+        .program-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+            border-color: var(--primary-gold) !important;
+        }
+        [data-theme="dark"] .program-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left: Brand -->
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-backpack text-gold"></i>
+                Little Stars
+            </a>
+            
+            <!-- Center: Menus (Hidden on Mobile) -->
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link">Curriculum</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link">Admissions</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right: Actions (Hidden on Mobile) -->
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-arrow-left-right"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+
+            <!-- Hamburger (Visible on Mobile/Tablet) -->
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-backpack text-gold"></i> Little Stars</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link active">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Curriculum</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Admissions</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+
+        <!-- Utility Actions Below Contact Menu -->
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-arrow-left-right"></i></button>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero hero-1 star-container" data-star-count="100">
+        <div class="hero-tech-layer"></div>        <!-- Darker Overlay for better visibility -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1;"></div>
+        
+        <div class="container position-relative" style="z-index: 10;">
+            <div class="row justify-content-center">
+                <div class="col-lg-12 text-center">
+                    <div class="mission-status-pill mb-4 mx-auto">
+                        <span class="status-dot"></span>
+                        <span class="status-text text-uppercase tracking-widest text-white">Admissions Open: 2026-2027 Academic Year</span>
+                    </div>
+
+                    <h1 class="hero-title text-white text-center mb-4 mx-auto" style="text-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 900px;">
+                        Nurturing <span class="text-gold">Minds</span>,<br>
+                        Shaping the Future.
+                    </h1>
+                    <p class="lead mb-5 fs-4 mx-auto text-center" style="max-width: 800px; font-weight: 400; line-height: 1.6; color: #F5F5F5; text-shadow: 0 4px 15px rgba(0,0,0,0.8); opacity: 0.95;">
+                        A vibrant, caring environment where every child discovers the joy of learning. Explore our curriculum and state-of-the-art parent portal today.
+                    </p>
+                    <div class="d-flex gap-4 flex-wrap align-items-center justify-content-center">
+                        <a href="pricing.html" class="btn btn-primary btn-lg px-5 py-3 shadow-lg">Admissions Info</a>
+                        <a href="dashboard.html" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 glass-hover">Parent Portal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Services Overview -->
+    <section class="py-5" id="services">
+        <div class="container py-5">
+            <div class="text-center mb-5 animate-on-scroll">
+                <h6 class="text-uppercase tracking-widest text-gold mb-3" style="letter-spacing: 2px;">Our Programs</h6>
+                <h2 class="display-5 fw-semibold mb-4">Engaging Curriculum</h2>
+
+                <div class="mt-3 mx-auto" style="width: 60px; height: 3px; background: var(--primary-gold);"></div>
+            </div>
+            
+            <div class="row g-4 mt-4">
+                <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="program-card card h-100 border-0 p-4 shadow-sm text-center text-lg-start" style="background: var(--card-bg);">
+                        <img src="assets/images/index_play_based.jpg" class="service-img-thumb mb-4 d-block mx-auto ms-lg-0 w-100 rounded-3 object-fit-cover" alt="Play-Based Learning" data-prompt="Children playing with colorful blocks in a bright kindergarten classroom">
+                        <h3>Kindergarten</h3>
+                        <p class="text-muted">A play-based learning approach that fosters social skills and creativity in a safe environment.</p>
+                        <a href="services.html" class="mt-auto text-decoration-none fw-bold text-gold">Learn More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="program-card card h-100 border-0 p-4 shadow-sm text-center text-lg-start" style="background: var(--card-bg);">
+                        <img src="assets/images/index_primary_edu.jpg" class="service-img-thumb mb-4 d-block mx-auto ms-lg-0 w-100 rounded-3 object-fit-cover" alt="Primary Education" data-prompt="Students reading books in a modern primary school library">
+                        <h3>Primary School</h3>
+                        <p class="text-muted">Comprehensive academic foundation emphasizing critical thinking and collaborative learning.</p>
+                        <a href="services.html" class="mt-auto text-decoration-none fw-bold text-gold">Learn More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="program-card card h-100 border-0 p-4 shadow-sm text-center text-lg-start" style="background: var(--card-bg);">
+                        <img src="assets/images/index_creative_arts.jpg" class="service-img-thumb mb-4 d-block mx-auto ms-lg-0 w-100 rounded-3 object-fit-cover" alt="Creative Arts" data-prompt="Kids painting on easels in a kindergarten art class">
+                        <h3>Creative Arts</h3>
+                        <p class="text-muted">Extracurricular activities ranging from music and arts to physical education and sports.</p>
+                        <a href="services.html" class="mt-auto text-decoration-none fw-bold text-gold">Learn More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-5 section-theme-alt">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 animate-on-scroll text-center text-lg-start">
+                    <h2 class="display-5 fw-semibold mb-4">Why Choose Us</h2>
+
+                    <p class="fs-5 opacity-75 mb-4">We believe in a holistic approach to early education. Our dedicated teachers and modern facilities create the perfect foundation for your child's academic journey.</p>
+                    <ul class="list-unstyled d-inline-flex flex-column align-items-start text-start">
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Experienced Educators</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Safe & Nurturing Environment</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Interactive Curriculum</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="position-relative p-2 p-md-4 rounded-4" style="background: rgba(255, 253, 247, 0.05); backdrop-filter: blur(10px);">
+                        <img src="assets/images/index_happy_students.jpg" class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover" alt="Happy students" data-prompt="Group of diverse happy kindergarten students smiling together">
+                        <div class="position-absolute bottom-0 end-0 p-3 m-3 bg-white text-dark rounded-3 shadow">
+                            <span class="d-block fw-bold fs-2 text-gold">500+</span>
+                            <small class="text-muted">Enrolled Students</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: THE CAMPUS -->
+    <section class="sanctuary-module star-section animate-on-scroll">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-3">Discover</h6>
+                    <h2 class="display-5 fw-semibold mb-4">Our Campus</h2>
+                    <p class="fs-5 text-muted mb-5">Our campus is designed to inspire creativity and ensure safety, featuring spacious classrooms, outdoor play areas, and a dedicated parent portal for seamless communication.</p>
+                    <div class="d-flex gap-4 justify-content-center justify-content-lg-start">
+                        <a href="about.html" class="btn btn-primary rounded-pill px-5">Take a Tour</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="sanctuary-image-wrap">
+                        <img src="assets/images/index_campus.jpg" class="img-fluid w-100 object-fit-cover" alt="School Campus" data-prompt="Beautiful modern primary school building with a colorful playground">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PARENT PORTAL -->
+    <section class="precision-split star-section">
+        <div class="precision-img">
+            <img src="assets/images/index_parent_portal.jpg" class="w-100 h-100 object-fit-cover" alt="Parent Portal Dashboard" data-prompt="Parents checking school app on smartphone smiling">
+        </div>
+        <div class="precision-info">
+            <span class="precision-tag">Connectivity</span>
+            <h2 class="display-5 fw-semibold mb-4">Smart Parent<br>Portal</h2>
+
+            <p class="fs-5 opacity-75 mb-5" style="max-width: 500px;">Stay connected with your child's progress. Check daily attendance, review homework assignments, read teacher announcements, and manage school fees securely online.</p>
+            <div>
+                <a href="dashboard.html" class="btn btn-outline-light rounded-pill px-5 py-3">Access Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ACTIVE COMMUNITY -->
+    <section class="urban-collective star-section">
+        <div class="container">
+            <div class="urban-grid">
+                <div class="urban-img-large">
+                    <img src="assets/images/index_community.jpg" class="w-100 h-100 object-fit-cover" alt="Active Community" data-prompt="School event with parents and teachers and children laughing together">
+                </div>
+                <div class="urban-card-float">
+                    <h2 class="display-5 fw-semibold mb-4">Active Community</h2>
+
+                    <p class="text-muted fs-5 mb-5">We bridge the gap between home and school. Join a supportive network of parents, teachers, and staff dedicated to the holistic development of every child.</p>
+                    <a href="gallery.html" class="btn btn-primary rounded-pill px-5">View Gallery</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: FUTURE ETHOS -->
+    <section class="future-ethos star-section" style="background-image: url('assets/images/index_bright_future.jpg');">
+        <div class="future-overlay"></div>
+        <div class="future-content container">
+            <h2 class="future-title-reveal">THE FUTURE</h2>
+            <p class="fs-4 opacity-75 mb-5 mx-auto" style="max-width: 800px;">Every child deserves an inspiring start. Join our community and watch your child grow, learn, and succeed.</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="pricing.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Enroll Today</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Unique Sections
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.star-section').forEach(section => sectionObserver.observe(section));
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
+                        <i class="bi bi-backpack text-gold"></i> Little Stars
+                    </a>
+                    <p class="text-muted">Dedicated to empowering the next generation through quality early education and a robust parent portal.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Curriculum</a></li>
+                        <li><a href="pricing.html" class="footer-link">Admissions</a></li>
+                        <li><a href="dashboard.html" class="footer-link">Parent Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Programs</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Kindergarten</a></li>
+                        <li><a href="#" class="footer-link">Primary School</a></li>
+                        <li><a href="#" class="footer-link">After-School Care</a></li>
+                        <li><a href="#" class="footer-link">Summer Camps</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with school events and tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 Little Stars School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <div id="back-to-top" class="back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Hero Reveal
+        window.addEventListener('load', () => {
+            const title = document.getElementById('hero-title');
+            setTimeout(() => {
+                title.classList.add('revealed');
+            }, 500);
+        });
+
+        // Toggle elements with class theme-toggle because they could be multiple
+        document.getElementById('theme-toggle-off').addEventListener('click', () => {
+            // main.js handles the logic via class theme-toggle, but here we trigger if needed
+        });
+    </script>
+</body>
+</html>

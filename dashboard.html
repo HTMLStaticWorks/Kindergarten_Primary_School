@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal | Little Stars</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        // Immediate Theme Check
+        (function () {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        html,
+        body {
+            width: 100% !important;
+            overflow-x: hidden !important;
+            position: relative;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* DASHBOARD SIDEBAR */
+        .dashboard-sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .sidebar-link {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            transition: var(--transition-base);
+        }
+
+        .dashboard-close-btn {
+            display: none;
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            background: none;
+            border: none;
+            z-index: 1100;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: var(--primary-gold);
+            color: var(--secondary-brown);
+        }
+
+        /* MAIN CONTENT AREA */
+        .dashboard-main {
+            flex-grow: 1;
+            margin-left: 280px;
+            padding: 40px;
+            padding-top: 110px !important;
+            transition: var(--transition-smooth);
+            width: calc(100% - 280px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: fixed !important;
+            top: 0 !important;
+            left: 280px !important;
+            width: calc(100% - 280px) !important;
+            background: var(--bg-color) !important;
+            z-index: 999 !important;
+            margin-bottom: 0 !important;
+            backdrop-filter: blur(20px);
+            flex-wrap: nowrap !important;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.4rem !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+        }
+
+        .header-profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-gold);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .header-profile-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(244, 180, 0, 0.3);
+        }
+
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 100%;
+        }
+
+        /* TRACKING MAP UI */
+        .tracking-map {
+            width: 100%;
+            height: 350px;
+            background: var(--secondary-brown);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background-image: radial-gradient(rgba(244, 180, 0, 0.1) 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        .map-pin {
+            position: absolute;
+            color: var(--primary-gold);
+            animation: pulse-pin 2s infinite;
+        }
+
+        @keyframes pulse-pin {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 0 rgba(244, 180, 0, 0));
+            }
+
+            50% {
+                transform: scale(1.2);
+                filter: drop-shadow(0 0 15px rgba(244, 180, 0, 0.4));
+            }
+
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 0 rgba(244, 180, 0, 0));
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-sidebar {
+                left: auto !important;
+                right: 0 !important;
+                transform: translateX(100%) !important;
+                border-right: none !important;
+                border-left: 1px solid var(--border-color) !important;
+            }
+
+            [dir="rtl"] .dashboard-sidebar {
+                left: 0 !important;
+                right: auto !important;
+                transform: translateX(-100%) !important;
+            }
+
+            .dashboard-main {
+                margin-left: 0 !important;
+                width: 100% !important;
+                padding: 6px !important;
+                padding-top: 80px !important;
+                overflow-x: hidden !important;
+            }
+
+            .dashboard-header {
+                left: 0 !important;
+                width: 100% !important;
+                padding: 10px 12px !important;
+                height: 70px;
+                gap: 8px !important;
+            }
+
+            .dashboard-header h2 {
+                font-size: 0.95rem !important;
+                letter-spacing: -0.5px;
+            }
+
+            .theme-toggle, .dashboard-action-btn, .dashboard-close-btn, .hamburger-dash {
+                width: 32px !important;
+                height: 32px !important;
+                font-size: 0.95rem !important;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .header-profile-img {
+                width: 32px !important;
+                height: 32px !important;
+            }
+
+            .dashboard-header .d-flex {
+                gap: 5px !important;
+                flex-wrap: nowrap !important;
+            }
+
+
+
+            .dashboard-sidebar.active {
+                transform: translateX(0) !important;
+            }
+
+            .hamburger-dash {
+                display: flex !important;
+            }
+
+            /* Tighter Gaps & Card Scale */
+            .mb-5 {
+                margin-bottom: 1.5rem !important;
+            }
+
+            .row.g-4 {
+                --bs-gutter-x: 0.4rem !important;
+                --bs-gutter-y: 0.85rem !important;
+            }
+
+            .card.p-4 {
+                padding: 1.25rem !important;
+            }
+
+            .stat-card {
+                padding: 12px !important;
+                gap: 12px !important;
+            }
+
+            .stat-icon {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            .stat-icon i {
+                font-size: 1.2rem !important;
+            }
+
+            /* Fluid Map Elevation */
+            .tracking-map {
+                height: 280px !important;
+            }
+
+            .p-3.bg-dark.rounded-3 {
+                font-size: 0.6rem !important;
+                padding: 10px !important;
+            }
+
+            .dashboard-close-btn {
+                display: block !important;
+            }
+        }
+
+        .hamburger-dash {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .hamburger-dash span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-color);
+            transition: var(--transition-base);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 767px) {
+            #messages-tab .d-flex.flex-column {
+                height: auto !important;
+                min-height: 85vh !important;
+            }
+
+            #messages-tab .card {
+                border-radius: 20px !important;
+                margin-top: 10px;
+            }
+
+            .dashboard-header {
+                padding: 12px 16px !important;
+            }
+
+            .dashboard-header h2 {
+                font-size: 1.2rem !important;
+            }
+
+            .list-group-item {
+                padding: 1rem !important;
+            }
+
+            /* Simplified Mobile Chat Padding & Type */
+            #messages-tab .p-4 {
+                padding: 1.1rem !important;
+            }
+
+            #messages-tab h5 {
+                font-size: 1rem !important;
+            }
+
+            #messages-tab p,
+            #messages-tab input,
+            #messages-tab button.fw-bold {
+                font-size: 0.82rem !important;
+            }
+
+            #messages-tab .rounded-4 {
+                padding: 0.75rem 1rem !important;
+                margin-bottom: 0.5rem !important;
+                border-radius: 18px !important;
+            }
+
+            /* Ensure single-line input on mobile */
+            #messages-tab .input-group {
+                flex-wrap: nowrap !important;
+            }
+
+            #messages-tab .input-group .btn {
+                width: auto !important;
+                margin-bottom: 0 !important;
+                padding: 0.5rem 1.5rem !important;
+            }
+
+            #messages-tab .input-group input {
+                flex-grow: 1 !important;
+            }
+
+            /* Analytics Stats Mobile Optimization */
+            .analytics-stats-row h5 {
+                font-size: 0.95rem !important;
+                margin-top: 5px !important;
+            }
+
+            .analytics-stats-row p {
+                font-size: 0.62rem !important;
+                line-height: 1.2 !important;
+                display: block;
+                height: 2.4em;
+                /* Ensures labels align even if they wrap differently */
+                overflow: hidden;
+            }
+        }
+
+        /* TEXT CONTRAST FIXES FOR DARK THEME */
+        [data-theme="dark"] .text-muted {
+            color: #b0b0b0 !important;
+            /* Brighter muted text for readability */
+        }
+
+
+        [data-theme="dark"] .form-select,
+        [data-theme="dark"] .form-control {
+            background-color: #2a2a2a !important;
+            color: #FFF !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+
+        [data-theme="dark"] .analytics-chart-mock {
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        [data-theme="dark"] .bg-success-soft {
+            background: rgba(40, 167, 69, 0.2) !important;
+            color: #28a745 !important;
+        }
+
+        [data-theme="dark"] .bar-item:not([style*="var(--primary-gold)"]) {
+            background: rgba(244, 180, 0, 0.25) !important;
+            /* Increase bar visibility */
+        }
+
+        /* Dark theme: headings & card text */
+        [data-theme="dark"] .card h4,
+        [data-theme="dark"] .card h5,
+        [data-theme="dark"] .card h6,
+        [data-theme="dark"] .stat-card h2,
+        [data-theme="dark"] .stat-card h3,
+        [data-theme="dark"] .welcome-message h3,
+        [data-theme="dark"] .dashboard-header h2,
+        [data-theme="dark"] .fw-medium {
+            color: #f8f8f8 !important;
+        }
+
+
+        /* Dark theme: outline-secondary buttons */
+        [data-theme="dark"] .btn-outline-secondary {
+            color: #b0b0b0 !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+
+        [data-theme="dark"] .btn-outline-secondary:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: #FFF !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+
+        /* Dark theme: chat send input (bg-light override) */
+        [data-theme="dark"] .chat-body p,
+        [data-theme="dark"] .chat-body span {
+            color: #f8f8f8 !important;
+        }
+
+
+        [data-theme="dark"] input.bg-light {
+            background-color: #1a1a1a !important;
+            color: #f8f8f8 !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+
+        [data-theme="dark"] input.bg-light::placeholder {
+            color: rgba(255, 255, 255, 0.35) !important;
+        }
+
+
+        /* Dark theme: table text and background */
+        [data-theme="dark"] .table {
+            --bs-table-bg: transparent !important;
+            --bs-table-border-color: rgba(255, 255, 255, 0.1) !important;
+            --bs-table-striped-bg: rgba(255, 255, 255, 0.05) !important;
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.07) !important;
+            color: #f8f8f8 !important;
+        }
+
+
+        [data-theme="dark"] .table thead th {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            color: #b0b0b0 !important;
+            /* Lighter text for dark theme visibility */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
+        }
+
+
+        [data-theme="dark"] .table td {
+            color: #f8f8f8 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+
+        /* General Table Header Styling (Fixes Light Theme too) */
+        .table thead th {
+            font-weight: 800 !important;
+            /* Extra bold for prominence */
+            text-transform: uppercase !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 0.12em !important;
+            padding-bottom: 16px !important;
+            opacity: 1 !important;
+            color: #1A120D !important;
+            /* Deepest brown for maximum contrast in light theme */
+            border-bottom: 2px solid var(--border-color) !important;
+        }
+
+        /* Fix for badges in dark mode table */
+        [data-theme="dark"] .badge.bg-success-subtle {
+            background-color: rgba(40, 167, 69, 0.2) !important;
+            color: #28a745 !important;
+        }
+
+        [data-theme="dark"] .badge.bg-primary-subtle {
+            background-color: rgba(244, 180, 0, 0.2) !important;
+            color: var(--primary-gold) !important;
+        }
+
+        [data-theme="dark"] .badge.bg-warning-subtle {
+            background-color: rgba(255, 193, 7, 0.2) !important;
+            color: #ffc107 !important;
+        }
+
+        /* Sign Out Custom Styling */
+        .signout-btn-centered {
+            justify-content: center !important;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            border-top: none !important;
+        }
+
+        .signout-btn-centered:hover {
+            background: transparent !important;
+            transform: translateX(5px);
+            color: #ff4d4d !important;
+        }
+
+        /* Static Dashboard Icons (Notifications) */
+        .dashboard-action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+            cursor: default;
+            transition: var(--transition-base);
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+        <!-- Mobile Close Button -->
+        <button class="dashboard-close-btn"
+            onclick="document.getElementById('dashboard-sidebar').classList.remove('active')" title="Close Menu">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo mb-5">
+            <i class="bi bi-backpack text-gold"></i>
+            Little Stars
+        </a>
+
+        <div class="flex-grow-1">
+            <a href="#" class="sidebar-link active" onclick="switchTab('overview')">
+                <i class="bi bi-grid"></i> Overview
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('bookings')">
+                <i class="bi bi-calendar-check"></i> Attendance
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('tracking')">
+                <i class="bi bi-book"></i> Homework
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('messages')">
+                <i class="bi bi-megaphone"></i> Announcements
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('payments')">
+                <i class="bi bi-credit-card"></i> Fee Management
+            </a>
+        </div>
+
+        <div class="mt-auto pt-4 border-top border-secondary border-opacity-10">
+            <!-- Sign Out Button Below -->
+            <a href="login.html" class="sidebar-link text-danger mb-0 signout-btn-centered">
+                <i class="bi bi-box-arrow-left"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Top Header Navigation -->
+        <header class="dashboard-header">
+            <h2 class="fw-bold">Parent Portal</h2>
+            <div class="d-flex align-items-center gap-2 flex-nowrap">
+
+                <div class="dashboard-action-btn position-relative" title="Notifications">
+                    <i class="bi bi-bell-fill"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-2 border-dark rounded-circle" style="margin-left: -10px; margin-top: 10px;"></span>
+                </div>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Switch">
+                    <i class="bi bi-arrow-left-right"></i>
+                </button>
+                
+                <!-- Profile Image -->
+                <img src="assets/images/alex_profile_1775279529013.png" alt="Profile" class="header-profile-img ms-1">
+
+                <!-- Mobile Sidebar Toggle (3 lines / opens from right) -->
+                <button class="hamburger-dash d-lg-none"
+                    onclick="document.getElementById('dashboard-sidebar').classList.add('active')" title="Open Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+
+        <!-- Content Area -->
+        <div id="overview-tab" class="tab-content animate-on-scroll">
+            <div class="welcome-message mb-4 px-1">
+                <h3 class="fw-bold mb-1" style="color: var(--text-color);">Welcome, Sarah!</h3>
+                <p class="text-muted small mb-0">Monitor your child's academic progress, attendance, and school announcements.</p>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon"
+                            style="width: 48px; height: 48px; background: var(--hover-overlay); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-gold);">
+                            <i class="bi bi-calendar-check fs-4"></i></div>
+                        <div>
+                            <h2 class="h5 mb-0">98%</h2>
+                            <p class="text-muted small mb-0">Attendance Rate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon"
+                            style="width: 48px; height: 48px; background: var(--hover-overlay); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-gold);">
+                            <i class="bi bi-journal-text fs-4"></i></div>
+                        <div>
+                            <h2 class="h5 mb-0">2 pending</h2>
+                            <p class="text-muted small mb-0">Assignments Due</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon"
+                            style="width: 48px; height: 48px; background: var(--hover-overlay); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-gold);">
+                            <i class="bi bi-credit-card fs-4"></i></div>
+                        <div>
+                            <h2 class="h5 mb-0">Paid</h2>
+                            <p class="text-muted small mb-0">Term Fees Status</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">Academic Progress</h4>
+                        </div>
+                        <!-- Analytics Graphic Mirroring (High-Prestige Graph Placeholder) -->
+                        <div class="analytics-chart-mock p-4 rounded-4 position-relative overflow-hidden mb-4"
+                            style="height: 300px; background: rgba(0,0,0,0.03); display: flex; align-items: flex-end; gap: 10px;">
+                            <div class="bar-item flex-grow-1"
+                                style="height: 60%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;">
+                            </div>
+                            <div class="bar-item flex-grow-1"
+                                style="height: 75%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;">
+                            </div>
+                            <div class="bar-item flex-grow-1"
+                                style="height: 90%; background: var(--primary-gold); border-radius: 8px 8px 1px 1px;">
+                            </div>
+                            <div class="bar-item flex-grow-1"
+                                style="height: 85%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;">
+                            </div>
+                            <div class="bar-item flex-grow-1"
+                                style="height: 95%; background: var(--primary-gold); border-radius: 8px 8px 1px 1px;">
+                            </div>
+                            <div class="bar-item flex-grow-1"
+                                style="height: 80%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;">
+                            </div>
+                        </div>
+                        <div class="row text-center mt-3 g-1 analytics-stats-row">
+                            <div class="col-4 px-1">
+                                <p class="text-muted small mb-0">Math</p>
+                                <h5 class="fw-bold">A-</h5>
+                            </div>
+                            <div class="col-4 px-1">
+                                <p class="text-muted small mb-0">Science</p>
+                                <h5 class="fw-bold">A</h5>
+                            </div>
+                            <div class="col-4 px-1">
+                                <p class="text-muted small mb-0">Reading</p>
+                                <h5 class="fw-bold">A+</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <h4 class="mb-4">Recent Activities</h4>
+                        <div class="timeline-simple">
+                            <div class="d-flex gap-3 mb-4 pb-4 border-bottom border-secondary">
+                                <div class="bg-success-soft p-2 rounded"
+                                    style="background: rgba(25, 135, 84, 0.1); color: #198754;"><i
+                                        class="bi bi-star"></i></div>
+                                <div>
+                                    <h6 class="mb-1">Science Fair Project</h6>
+                                    <p class="small text-muted mb-0">Excellent presentation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-secondary w-100 mt-auto rounded-pill">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Attendance Tab -->
+        <div id="bookings-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-12">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm" style="background: var(--card-bg);">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                            <h4 class="mb-0">Attendance History</h4>
+                            <button class="btn btn-primary rounded-pill btn-sm">Report Absence</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle" style="color: var(--text-color);">
+                                <thead class="border-light opacity-50">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Notes</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2024-03-28</td>
+                                        <td><span class="badge bg-success-subtle text-success rounded-pill px-3">Present</span></td>
+                                        <td>Full Day</td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Details</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-04-02</td>
+                                        <td><span class="badge bg-warning-subtle text-warning rounded-pill px-3">Late</span></td>
+                                        <td>Arrived at 9:15 AM</td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Details</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-04-05</td>
+                                        <td><span class="badge bg-danger-subtle text-danger rounded-pill px-3" style="background-color: rgba(220,53,69,0.2); color: #dc3545;">Absent</span></td>
+                                        <td>Medical (Reported)</td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Note</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Homework Tab -->
+        <div id="tracking-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-lg-8">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <h4 class="mb-4">Current Assignments</h4>
+                        <div class="tracking-map d-flex justify-content-center align-items-center" style="height: 450px; flex-direction: column; background: var(--hover-overlay);">
+                            <i class="bi bi-journal-check" style="font-size: 5rem; color: var(--primary-gold);"></i>
+                            <h3 class="mt-3">All caught up!</h3>
+                            <p class="text-muted">No pending homework right now.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100 d-flex flex-column"
+                        style="background: var(--card-bg);">
+                        <h4 class="mb-4">Teacher Notes</h4>
+                        <div class="d-flex flex-column gap-3 mb-4">
+                            <div class="p-3 rounded-3" style="background: var(--hover-overlay);">
+                                <p class="text-muted small mb-1">Today</p>
+                                <p class="mb-0 fw-medium">Sarah did a great job in Science class today.</p>
+                            </div>
+                            <div class="p-3 rounded-3" style="background: var(--hover-overlay);">
+                                <p class="text-muted small mb-1">Yesterday</p>
+                                <p class="mb-0 fw-medium">Don't forget the field trip permission slip.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-secondary w-100 mt-auto rounded-pill py-2">View All Notes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversations Tab -->
+        <div id="messages-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-12">
+                    <div class="card border-0 rounded-4 shadow-sm"
+                        style="background: var(--card-bg); overflow: hidden;">
+                        <div class="d-flex flex-column" style="height: 600px;">
+                            <!-- Simplified Header -->
+                            <div
+                                class="chat-header p-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-0 fw-bold">Teacher Chat</h5>
+                                    <p class="text-muted small mb-0">Active: Ms. Davis</p>
+                                </div>
+                            </div>
+
+                            <!-- Responsive Chat Area -->
+                            <div class="chat-body flex-grow-1 p-4"
+                                style="overflow-y: auto; background: rgba(0,0,0,0.01);">
+                                <div class="mb-5 text-center px-4"><span class="px-3 py-1 rounded-pill small opacity-50"
+                                        style="background: var(--hover-overlay); font-size: 0.75rem;">Classroom Updates</span></div>
+
+                                <!-- Minimalist Bubbles -->
+                                <div class="d-flex gap-3 mb-4">
+                                    <div class="p-3 rounded-4 shadow-sm"
+                                        style="max-width: 80%; background: var(--hover-overlay);">
+                                        <p class="mb-0">Hi Ms. Davis, just wanted to check if Sarah should bring her painting smock tomorrow?</p>
+                                        <span class="d-block text-end small opacity-50 mt-1"
+                                            style="font-size: 0.65rem;">09:41 AM</span>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end mb-4">
+                                    <div class="p-3 rounded-4 shadow-sm text-dark"
+                                        style="max-width: 80%; background: var(--primary-gold);">
+                                        <p class="mb-0 fw-medium">Yes! We are painting with watercolors tomorrow.</p>
+                                        <span class="d-block text-end small opacity-50 mt-1 text-dark"
+                                            style="font-size: 0.65rem;">09:42 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Simplified Input -->
+                            <div class="p-4 border-top border-secondary">
+                                <div class="input-group">
+                                    <input type="text" class="form-control rounded-pill-start bg-light border-0 px-4"
+                                        placeholder="Send message...">
+                                    <button class="btn btn-primary rounded-pill-end px-5 fw-bold">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="payments-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-12">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm" style="background: var(--card-bg);">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                            <h4 class="mb-0">Fee Management</h4>
+                            <button class="btn btn-primary rounded-pill btn-sm">Make Payment</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle" style="color: var(--text-color);">
+                                <thead class="border-light opacity-50">
+                                    <tr>
+                                        <th>Term</th>
+                                        <th>Amount</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Term 1 (Fall)</td>
+                                        <td>$1,500.00</td>
+                                        <td>2024-09-01</td>
+                                        <td><span class="badge bg-success-subtle text-success rounded-pill px-3">Paid</span></td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Receipt</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Term 2 (Spring)</td>
+                                        <td>$1,500.00</td>
+                                        <td>2025-01-15</td>
+                                        <td><span class="badge bg-warning-subtle text-warning rounded-pill px-3">Pending</span></td>
+                                        <td><button class="btn btn-primary btn-sm rounded-pill px-3 text-dark fw-bold">Pay Now</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

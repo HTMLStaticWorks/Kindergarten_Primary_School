@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Little Stars</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .contact-page { padding-top: 80px; padding-bottom: 100px; }
+        .form-control:focus { border-color: var(--primary-gold); box-shadow: none; }
+        .contact-info { padding: 48px; border-radius: 20px; background: var(--secondary-brown); color: #fff; }
+
+        /* Dark theme: form card & inputs */
+        [data-theme="dark"] .contact-page .col-lg-7 > div {
+            background: #1A120D !important;
+            border-color: rgba(253, 239, 214, 0.12) !important;
+        }
+        [data-theme="dark"] .contact-page h2 {
+            color: #FDEFD6 !important;
+        }
+        [data-theme="dark"] .contact-page .form-label {
+            color: #C4AA94 !important;
+        }
+        [data-theme="dark"] .contact-page .form-control {
+            background-color: #251810 !important;
+            border-color: rgba(253, 239, 214, 0.15) !important;
+            color: #FDEFD6 !important;
+        }
+        [data-theme="dark"] .contact-page .form-control::placeholder {
+            color: rgba(253, 239, 214, 0.35) !important;
+        }
+        [data-theme="dark"] .contact-page .form-control:focus {
+            background-color: #2e1f14 !important;
+            border-color: var(--primary-gold) !important;
+            color: #FDEFD6 !important;
+            box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.15) !important;
+        }
+
+        @media (max-width: 767px) {
+            .contact-info {
+                padding: 32px 24px;
+                text-align: center;
+            }
+            .contact-info h2 {
+                font-size: 2rem;
+            }
+            .contact-info .d-flex.gap-4 {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px !important;
+            }
+            .contact-info .d-flex.gap-4 > div {
+                text-align: center;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 {
+                justify-content: center;
+                flex-direction: row !important;
+                flex-wrap: nowrap;
+                padding-top: 24px !important;
+                margin-top: 24px !important;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 a {
+                width: 48px !important;
+                height: 48px !important;
+                min-width: 48px;
+                flex-shrink: 0;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 50% !important;
+            }
+            /* Send us a Message form — mobile fix */
+            .contact-page .col-lg-7 > div {
+                padding: 24px 20px !important;
+                border-radius: 20px !important;
+            }
+            .contact-page .col-lg-7 h2 {
+                font-size: 1.5rem;
+                margin-bottom: 24px !important;
+            }
+            .contact-page .row.gy-4 .col-md-6 {
+                width: 100%;
+            }
+        }
+
+        /* Tablet: Center the "Talk to the Teachers" contact info section */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .contact-info {
+                text-align: center;
+            }
+            .contact-info .d-flex.gap-4 {
+                justify-content: center;
+                align-items: center;
+            }
+            .contact-info .d-flex.gap-4 > div {
+                text-align: center;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 {
+                justify-content: center;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 a {
+                width: 48px !important;
+                height: 48px !important;
+                min-width: 48px;
+                flex-shrink: 0;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 50% !important;
+            }
+        }
+
+        /* Select dropdown overflow fix — mobile & tablet */
+        @media (max-width: 991px) {
+            /* Fix Bootstrap row negative margins causing content to exceed card width */
+            .contact-page form .row {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            .contact-page form .row > * {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            /* Constrain form card so select dropdown has correct reference width */
+            .contact-page .col-lg-7 > div {
+                overflow-x: hidden;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            /* Force select to full width of its column, no overflow */
+            .contact-page .form-select {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+        }
+        
+        .location-card {
+            background: linear-gradient(to top, var(--primary-gold) 50%, var(--card-bg) 50%);
+            background-size: 100% 200%;
+            background-position: top;
+            border: 1px solid rgba(45, 49, 66, 0.15) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-10px);
+            background-position: bottom;
+            box-shadow: 0 20px 40px rgba(244, 180, 0, 0.2) !important;
+            border-color: var(--primary-gold) !important;
+            color: #18202A !important;
+        }
+        
+        /* Highlight state overrides */
+        .location-card .text-gold, .location-card .text-muted, .location-card p, .location-card h5, .location-card h4 {
+            transition: color 0.4s ease;
+        }
+        
+        .location-card:hover .text-gold {
+            color: #18202A !important;
+        }
+        
+        .location-card:hover .text-muted {
+            color: rgba(24, 32, 42, 0.7) !important;
+        }
+        
+        .location-card:hover p, .location-card:hover h5, .location-card:hover h4 {
+            color: #18202A !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-backpack text-gold"></i>
+                Little Stars
+            </a>
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link">Curriculum</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link">Admissions</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-arrow-left-right"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-backpack text-gold"></i> Little Stars</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Curriculum</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Admissions</a>
+            <a href="contact.html" class="offcanvas-link active">Contact</a>
+        </div>
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-arrow-left-right"></i></button>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Contact Header -->
+    <section class="internal-hero" style="background-image: url('assets/images/contact_hero.jpg');">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <h6 class="text-uppercase tracking-wide mb-3 text-gold fw-bold">Always Here</h6>
+                <h1 class="display-1 text-white mb-4">Get in Touch</h1>
+                <p class="mx-auto fs-5 text-white-50" style="max-width: 600px;">Have questions? Our dedicated support team is always ready to assist you and your child.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="py-5 mt-5 contact-page">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5 animate-on-scroll">
+                    <div class="contact-info h-100">
+                        <h2 class="display-5 mb-5">Talk to Our Staff.</h2>
+                        <div class="mb-5 d-flex gap-4">
+                            <i class="bi bi-geo-alt fs-3 text-gold"></i>
+                            <div>
+                                <h6 class="mb-0 text-white">Main Campus</h6>
+                                <p class="opacity-50 small mb-0">123 Education Lane, Learning City, ED 12345</p>
+                            </div>
+                        </div>
+                        <div class="mb-5 d-flex gap-4">
+                            <i class="bi bi-envelope-at fs-3 text-gold"></i>
+                            <div>
+                                <h6 class="mb-0 text-white">Email Address</h6>
+                                <p class="opacity-50 small mb-0">admissions@littlestars.edu</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <i class="bi bi-telephone-outbound fs-3 text-gold"></i>
+                            <div>
+                                <h6 class="mb-1 text-white">Main Office</h6>
+                                <p class="h4 text-gold mb-0">1-800-KID-STAR</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-5 d-flex gap-3">
+                            <a href="#" class="btn btn-outline-light rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 !important;"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 !important;"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 !important;"><i class="bi bi-twitter-x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 animate-on-scroll">
+                    <div class="p-5 rounded-4 shadow-sm h-100" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+                        <h2 class="mb-5 h3">Send us a Message</h2>
+                        <form action="#">
+                            <div class="row gy-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Full Name</label>
+                                    <input type="text" class="form-control py-3" placeholder="Your Full Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Email Address</label>
+                                    <input type="email" class="form-control py-3" placeholder="email@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Subject</label>
+                                    <input type="text" class="form-control py-3" placeholder="e.g. Admission Inquiry, General Question...">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Your Message</label>
+                                    <textarea class="form-control py-3" rows="6" placeholder="Describe your inquiry..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3 mt-4 rounded-pill fw-bold text-uppercase">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- RESPONSE COMMITMENT SECTION -->
+    <section class="py-5 contact-section" style="background: var(--card-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container py-5">
+            <div class="row align-items-center justify-content-center text-center text-lg-start">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-4">Dedicated Support</h6>
+                    <h2 class="display-3 fw-bold mb-4">Our Promise to Parents</h2>
+                    <p class="fs-5 text-muted mb-0">We understand that communication is key to a child's success. Our team is committed to providing prompt, comprehensive, and compassionate responses to all inquiries.</p>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 location-card">
+                                <h4 class="fw-bold mb-1">24-Hour Reply Policy</h4>
+                                <p class="text-muted small mb-0">We ensure that every email and message is responded to within one business day.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 location-card">
+                                <h4 class="fw-bold mb-1">Open Door Policy</h4>
+                                <p class="text-muted small mb-0">Parents are welcome to schedule meetings with teachers and administration anytime.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 location-card">
+                                <h4 class="fw-bold mb-1">Safety First</h4>
+                                <p class="text-muted small mb-0">An unwavering commitment to the physical and emotional safety of every child.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HQ INFO SECTION -->
+    <section class="py-5 contact-section mb-5">
+        <div class="container py-5 text-center">
+            <h6 class="text-uppercase tracking-widest text-gold mb-4 fw-bold">Our Location</h6>
+            <h2 class="display-3 fw-bold mb-5">Main Campus</h2>
+            <div class="row g-4 mt-2 justify-content-center">
+                <div class="col-md-4">
+                    <div class="p-5 h-100 rounded-4 shadow-sm location-card">
+                        <div class="mb-4 text-gold display-5"><i class="bi bi-geo-alt"></i></div>
+                        <h5 class="fw-bold mb-3 text-uppercase tracking-widest text-muted" style="font-size: 0.8rem;">Address</h5>
+                        <p class="fs-5 mb-0 fw-medium">123 Education Lane<br>Learning City, ED 12345</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-5 h-100 rounded-4 shadow-sm location-card">
+                        <div class="mb-4 text-gold display-5"><i class="bi bi-telephone"></i></div>
+                        <h5 class="fw-bold mb-3 text-uppercase tracking-widest text-muted" style="font-size: 0.8rem;">Direct Line</h5>
+                        <p class="fs-4 mb-0 fw-bold text-gold">1-800-KID-STAR</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-5 h-100 rounded-4 shadow-sm location-card">
+                        <div class="mb-4 text-gold display-5"><i class="bi bi-envelope"></i></div>
+                        <h5 class="fw-bold mb-3 text-uppercase tracking-widest text-muted" style="font-size: 0.8rem;">Email Support</h5>
+                        <p class="fs-5 mb-0 fw-medium">admissions@littlestars.edu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT MAP SECTION (Full Clear View) -->
+    <section class="contact-map-module contact-section">
+        <div class="map-viewport">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d-104.89!3d39.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQwJzEyLjAiTiAxMDTCsDUzJzI0LjAiVw!5e0!3m2!1sen!2sus!4v1234567890" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Contact sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const cObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        cObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.contact-section').forEach(section => cObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
+                        <i class="bi bi-backpack text-gold"></i> Little Stars
+                    </a>
+                    <p class="text-muted">Dedicated to empowering the next generation through quality early education and a robust parent portal.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Curriculum</a></li>
+                        <li><a href="pricing.html" class="footer-link">Admissions</a></li>
+                        <li><a href="dashboard.html" class="footer-link">Parent Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Programs</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Kindergarten</a></li>
+                        <li><a href="#" class="footer-link">Primary School</a></li>
+                        <li><a href="#" class="footer-link">After-School Care</a></li>
+                        <li><a href="#" class="footer-link">Summer Camps</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with school events and tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 Little Stars School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

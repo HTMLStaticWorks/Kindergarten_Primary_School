@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum | Little Stars</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .services-page { padding-top: 150px; padding-bottom: 100px; }
+
+        /* HOVER GLOW + RIPPLE */
+        .service-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 15px 40px rgba(244, 180, 0, 0.15);
+        }
+
+        .service-img-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            z-index: 2;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(244, 180, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            pointer-events: none;
+        }
+
+        .service-card:hover .ripple-effect { width: 300%; height: 300%; }
+        .service-card h3, .service-card p { z-index: 2; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Header -->
+
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-backpack text-gold"></i>
+                Little Stars
+            </a>
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link active">Curriculum</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link">Admissions</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-arrow-left-right"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-backpack text-gold"></i> Little Stars</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link active">Curriculum</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Admissions</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-arrow-left-right"></i></button>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Services Header -->
+    <section class="internal-hero" style="background-image: url('assets/images/services_hero.jpg');">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <h6 class="text-uppercase tracking-widest mb-4 text-gold fw-bold">Academic Excellence</h6>
+                <h1 class="display-1 mb-4 text-white">Engaging Curriculum</h1>
+                <p class="mx-auto fs-5 text-white-50 mb-5" style="max-width: 700px;">Our curriculum is designed to foster creativity, critical thinking, and social skills in every child, preparing them for a bright future.</p>
+                
+                <!-- Hero Counter Stats (Centered) -->
+                <div class="row g-4 justify-content-center mt-5">
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 rounded-4 border border-white border-opacity-10 h-100" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
+                            <h2 class="display-5 fw-bold text-gold mb-1">12+</h2>
+                            <p class="text-white-50 small text-uppercase tracking-widest mb-0">Core Subjects</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 rounded-4 border border-white border-opacity-10 h-100" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
+                            <h2 class="display-5 fw-bold text-gold mb-1">30+</h2>
+                            <p class="text-white-50 small text-uppercase tracking-widest mb-0">Classrooms</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 rounded-4 border border-white border-opacity-10 h-100" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
+                            <h2 class="display-5 fw-bold text-gold mb-1">100%</h2>
+                            <p class="text-white-50 small text-uppercase tracking-widest mb-0">Fun Learning</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="py-5 mt-5">
+        <div class="container">
+
+
+            <div class="row g-4 mt-5">
+                <!-- SERVICE TILES WITH IMAGES ONLY -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="service-card">
+                        <div class="ripple-effect"></div>
+                        <img src="assets/images/services_early_childhood.jpg" class="service-img-thumb" alt="Early Childhood">
+                        <h3>Early Childhood</h3>
+                        <p class="text-muted small">A playful, safe environment for young children to build their foundation.</p>
+                        <a href="contact.html" class="btn btn-outline-primary btn-sm mt-auto rounded-pill px-4 text-gold border-gold">Details</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="service-card">
+                        <div class="ripple-effect"></div>
+                        <img src="assets/images/services_primary.jpg" class="service-img-thumb" alt="Primary Education">
+                        <h3>Primary Education</h3>
+                        <p class="text-muted small">A comprehensive curriculum focused on core subjects and critical thinking.</p>
+                        <a href="contact.html" class="btn btn-outline-primary btn-sm mt-auto rounded-pill px-4 text-gold border-gold">Details</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll" style="transition-delay: 300ms;">
+                    <div class="service-card">
+                        <div class="ripple-effect"></div>
+                        <img src="assets/images/services_extracurriculars.jpg" class="service-img-thumb" alt="Extracurriculars">
+                        <h3>Extracurriculars</h3>
+                        <p class="text-muted small">Engaging activities including arts, sports, and music to broaden horizons.</p>
+                        <a href="contact.html" class="btn btn-outline-primary btn-sm mt-auto rounded-pill px-4 text-gold border-gold">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 1: INNOVATIVE LEARNING -->
+    <section class="removal-tech-module services-section">
+        <div class="container">
+            <div class="tech-container">
+                <div class="text-center mb-5 text-white">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-3">Modern Approach</h6>
+                    <h2 class="display-3 fw-bold">Innovative Learning</h2>
+                    <p class="fs-5 opacity-75 mx-auto" style="max-width: 700px;">We blend traditional teaching methods with modern technology to create an engaging and interactive learning environment for all students.</p>
+                </div>
+                <div class="tech-image-wrap">
+                    <img src="assets/images/services_interactive.jpg" alt="Innovative Learning">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: HOLISTIC DEVELOPMENT -->
+    <section class="rehab-care-module services-section">
+        <div class="container">
+            <div class="rehab-grid">
+                <div class="rehab-image-mask">
+                    <img src="assets/images/services_holistic.jpg" alt="Holistic Development">
+                </div>
+                <div class="rehab-content">
+                    <h6 class="text-uppercase text-gold tracking-widest mb-4">Well-rounded Growth</h6>
+                    <h2 class="display-3 fw-bold mb-4">Holistic Development</h2>
+                    <p class="fs-5 text-muted mb-5">Our programs focus on the whole child, nurturing not just academic excellence but also emotional intelligence, physical health, and creativity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MODERN FACILITIES -->
+    <section class="apiary-vision-full services-section">
+        <div class="vision-bg">
+            <img src="assets/images/services_facilities.jpg" alt="Modern Facilities">
+        </div>
+        <div class="vision-overlay"></div>
+        <div class="vision-content-module">
+            <h6 class="text-uppercase text-gold tracking-widest mb-4">State of the Art</h6>
+            <h2 class="display-3 fw-bold mb-4">Modern Facilities</h2>
+            <p class="fs-4 opacity-75 mb-5">Our campus offers specialized labs, extensive libraries, and vast sports fields to ensure students have access to the best resources.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Schedule a Visit</a>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Services sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const sObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        sObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.services-section').forEach(section => sObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
+                        <i class="bi bi-backpack text-gold"></i> Little Stars
+                    </a>
+                    <p class="text-muted">Dedicated to empowering the next generation through quality early education and a robust parent portal.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Curriculum</a></li>
+                        <li><a href="pricing.html" class="footer-link">Admissions</a></li>
+                        <li><a href="dashboard.html" class="footer-link">Parent Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Programs</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Kindergarten</a></li>
+                        <li><a href="#" class="footer-link">Primary School</a></li>
+                        <li><a href="#" class="footer-link">After-School Care</a></li>
+                        <li><a href="#" class="footer-link">Summer Camps</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with school events and tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 Little Stars School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

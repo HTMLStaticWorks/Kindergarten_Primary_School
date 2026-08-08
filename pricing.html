@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Little Stars</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .pricing-page {
+            padding-top: 150px;
+            padding-bottom: 100px;
+        }
+
+        /* BLUR REVEAL */
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            filter: blur(8px);
+            opacity: 0.5;
+            transform: scale(0.9);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.revealed {
+            filter: blur(0);
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .price-value {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price-value span { font-size: 1.5rem; margin-right: 4px; }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 32px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-color);
+        }
+
+        /* Dark theme fixes for pricing cards */
+        [data-theme="dark"] .pricing-card h4 {
+            color: #FDEFD6;
+        }
+        [data-theme="dark"] .pricing-card p.text-muted {
+            color: #C4AA94 !important;
+        }
+        [data-theme="dark"] .pricing-card .btn-outline-secondary {
+            color: #FDEFD6 !important;
+            border-color: rgba(253, 239, 214, 0.4) !important;
+        }
+        [data-theme="dark"] .pricing-card .btn-outline-secondary:hover {
+            background: rgba(253, 239, 214, 0.1) !important;
+            border-color: rgba(253, 239, 214, 0.7) !important;
+        }
+
+        /* Estimator result card — theme-aware */
+        .estimator-result-card {
+            background: #FFFFFF;
+            color: #2B1D13;
+        }
+        [data-theme="dark"] .estimator-result-card {
+            background: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid rgba(253, 239, 214, 0.15);
+        }
+        [data-theme="dark"] .estimator-result-card h4,
+        [data-theme="dark"] .estimator-result-card .text-muted {
+            color: #A38C7A !important;
+        }
+        [data-theme="dark"] .estimator-result-card #total-price {
+            color: var(--text-color) !important;
+        }
+
+        /* ESTIMATOR */
+        .estimator-box {
+            background-color: var(--secondary-brown);
+            color: #fff;
+            padding: 64px;
+            border-radius: 32px;
+            margin-top: 100px;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            background: var(--primary-gold);
+        }
+
+        .bg-primary-gold {
+            background-color: var(--primary-gold) !important;
+            color: var(--secondary-brown) !important;
+            box-shadow: 0 4px 15px rgba(244, 180, 0, 0.3);
+        }
+
+        /* Responsive Fix for Overlapping Cards */
+        .pricing-row {
+            margin-bottom: 80px !important;
+        }
+
+        /* PRICING TOGGLE REFINEMENT */
+        .pricing-toggle-wrap {
+            display: inline-flex;
+            background: rgba(43, 29, 19, 0.05);
+            padding: 6px;
+            border-radius: 100px;
+            gap: 8px; /* Remove touching */
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .pricing-toggle-wrap {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(253, 239, 214, 0.1);
+        }
+
+        .toggle-btn {
+            border: 1px solid transparent;
+            transition: var(--transition-base);
+        }
+
+        .toggle-btn.inactive {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-color) !important;
+        }
+
+        [data-theme="dark"] .toggle-btn.inactive {
+            border-color: rgba(253, 239, 214, 0.2);
+            color: #A38C7A !important;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary-gold);
+            color: var(--secondary-brown) !important;
+            border-color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        @media (max-width: 991px) {
+            .pricing-card.featured {
+                transform: scale(1.01);
+                margin: 20px 0;
+                z-index: 1;
+            }
+            .feature-list {
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .feature-list li {
+                width: 100%;
+                justify-content: flex-start;
+                align-items: center;
+                flex-wrap: nowrap;
+                text-align: left;
+            }
+            .feature-list li i {
+                flex-shrink: 0;
+                line-height: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-backpack text-gold"></i>
+                Little Stars
+            </a>
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link">Curriculum</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link active">Admissions</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-arrow-left-right"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-backpack text-gold"></i> Little Stars</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Curriculum</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link active">Admissions</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-arrow-left-right"></i></button>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <section class="internal-hero" style="background-image: url('assets/images/admissions_hero.jpg');">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <h6 class="text-uppercase tracking-wide mb-3 text-gold fw-bold">Simple & Fair</h6>
+                <h1 class="display-1 text-white mb-4">Admissions & Fees</h1>
+                <p class="mx-auto fs-5 text-white-50 mb-5" style="max-width: 650px;">Transparent, value-driven education that prioritizes your child's growth and well-being.</p>
+                <div class="d-flex justify-content-center mt-4">
+                    <div class="pricing-toggle-wrap shadow-lg" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-color: rgba(255,255,255,0.1);">
+                        <button class="btn rounded-pill px-4 toggle-btn active">DOMESTIC</button>
+                        <button class="btn rounded-pill px-4 toggle-btn inactive" style="color: #FFF !important; border-color: rgba(255,255,255,0.2);">INTERNATIONAL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="py-5 mt-5">
+        <div class="container">
+
+
+            <div class="row g-4 mt-5 pricing-row">
+                <div class="col-lg-4">
+                    <div class="pricing-card" id="card-1">
+                        <h4 class="mb-3">Pre-K Program</h4>
+                        <p class="text-muted small">Half-day early childhood education.</p>
+                        <div class="price-value"><span>$</span>350</div>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> 8:00 AM - 12:30 PM</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Nutritious Snacks</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Play-based Learning</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline-secondary w-100 rounded-pill py-3 mt-auto">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="pricing-card revealed border-gold featured" id="card-2" style="border: 2px solid var(--primary-gold);">
+                        <span class="badge position-absolute top-0 start-50 translate-middle bg-primary-gold py-2 px-4 rounded-pill text-uppercase fw-bold">MOST POPULAR</span>
+                        <h4 class="mb-3">Kindergarten</h4>
+                        <p class="text-muted small">Full-day holistic development program.</p>
+                        <div class="price-value"><span>$</span>500</div>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> 8:00 AM - 3:00 PM</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Core Subjects & Arts</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Extracurriculars</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Lunch Included</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary w-100 rounded-pill py-3 mt-auto">Enroll Now</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="pricing-card" id="card-3">
+                        <h4 class="mb-3">Primary School</h4>
+                        <p class="text-muted small">Advanced academic curriculum (Grades 1-5).</p>
+                        <div class="price-value"><span>$</span>650</div>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Full Day Schedule</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> STEM Integration</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Personalized Support</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline-secondary w-100 rounded-pill py-3 mt-auto">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estimator -->
+            <div class="estimator-box animate-on-scroll mt-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="display-5 mb-4">Tuition Calculator</h2>
+                        <p class="opacity-75 mb-5">Adjust the sliders to estimate annual tuition based on options.</p>
+                        
+                        <div class="mb-4">
+                            <label class="form-label d-flex justify-content-between mb-3">
+                                <span>After-School Hours (Per Week)</span>
+                                <span class="fw-bold" id="dist-val">15 hrs</span>
+                            </label>
+                            <input type="range" class="form-range" min="0" max="25" value="15" id="dist-range">
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label d-flex justify-content-between mb-3">
+                                <span>Extracurricular Clubs</span>
+                                <span class="fw-bold" id="size-val">2</span>
+                            </label>
+                            <input type="range" class="form-range" min="0" max="5" value="2" id="size-range">
+                        </div>
+                    </div>
+                    <div class="col-lg-5 offset-lg-1">
+                        <div class="p-5 rounded-4 estimator-result-card text-center shadow-lg">
+                            <h4 class="mb-3 text-muted">Estimated Annual Extras</h4>
+                            <div class="display-2 fw-bold mb-4" id="total-price">$0</div>
+                            <p class="small text-muted mb-5">Does not include base tuition.</p>
+                            <a href="contact.html" class="btn btn-primary w-100 py-3 text-uppercase fw-bold">Contact Finance</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 1: INVESTMENT -->
+    <section class="pricing-roi-module pricing-section">
+        <div class="container">
+            <div class="roi-container">
+                <div class="roi-img-side">
+                    <img src="assets/images/pricing_happy_learning.jpg" alt="Investment in Future">
+                </div>
+                <div class="roi-text-side">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-4">Investment in Your Child</h6>
+                    <h2 class="display-3 fw-bold mb-4">The Lifelong ROI</h2>
+                    <p class="fs-5 opacity-75 mb-5">Your investment goes beyond just schooling. Every day spent at Little Stars builds a foundation for lifelong learning, character development, and academic success.</p>
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <h4 class="fw-bold text-gold mb-1">98%</h4>
+                            <p class="small text-uppercase tracking-wider">Top Tier Placements</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="fw-bold text-gold mb-1">100%</h4>
+                            <p class="small text-uppercase tracking-wider">Happy Students</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ALUMNI HUB -->
+    <section class="pricing-enterprise-hub pricing-section">
+        <div class="container text-center">
+            <h6 class="text-uppercase text-gold tracking-widest mb-4">Family & Community</h6>
+            <h2 class="display-3 fw-bold mb-4">Sibling & Alumni Benefits</h2>
+            <p class="fs-5 opacity-75 mb-5 mx-auto" style="max-width: 800px;">We believe in keeping families together. Explore our special programs and tuition discounts available for siblings and children of our alumni network.</p>
+            
+            <div class="enterprise-grid">
+                <!-- Feature 1 -->
+                <div class="enterprise-feature-card sweep-card">
+                    <i class="bi bi-people"></i>
+                    <h4>Sibling Discounts</h4>
+                    <p>Enjoy a 10% reduction in tuition fees for each additional sibling enrolled.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="enterprise-feature-card sweep-card">
+                    <i class="bi bi-award"></i>
+                    <h4>Alumni Network</h4>
+                    <p>Access exclusive events and priority admissions for the next generation.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="enterprise-feature-card sweep-card">
+                    <i class="bi bi-heart"></i>
+                    <h4>Community Support</h4>
+                    <p>Financial aid and scholarship programs available for qualifying families.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="enterprise-feature-card sweep-card">
+                    <i class="bi bi-calendar-event"></i>
+                    <h4>Exclusive Events</h4>
+                    <p>Year-round community gatherings, workshops, and family days.</p>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4">
+                <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Request Admissions Packet</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Pricing sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const pObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        pObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.pricing-section').forEach(section => pObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
+                        <i class="bi bi-backpack text-gold"></i> Little Stars
+                    </a>
+                    <p class="text-muted">Dedicated to empowering the next generation through quality early education and a robust parent portal.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Curriculum</a></li>
+                        <li><a href="pricing.html" class="footer-link">Admissions</a></li>
+                        <li><a href="dashboard.html" class="footer-link">Parent Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Programs</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Kindergarten</a></li>
+                        <li><a href="#" class="footer-link">Primary School</a></li>
+                        <li><a href="#" class="footer-link">After-School Care</a></li>
+                        <li><a href="#" class="footer-link">Summer Camps</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with school events and tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 Little Stars School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Pricing Card Reveal on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.pricing-card').forEach(card => observer.observe(card));
+
+        // Estimator Logic
+        const distRange = document.getElementById('dist-range');
+        const sizeRange = document.getElementById('size-range');
+        const totalPrice = document.getElementById('total-price');
+
+        function updateEstimate() {
+            const distVal = parseInt(distRange.value);
+            const sizeVal = parseInt(sizeRange.value);
+            
+            document.getElementById('dist-val').innerText = `${distVal} hrs`;
+            document.getElementById('size-val').innerText = `${sizeVal}`;
+            
+            const total = (distVal * 15) + (sizeVal * 50);
+            totalPrice.innerText = `$${total}`;
+        }
+
+        distRange.addEventListener('input', updateEstimate);
+        sizeRange.addEventListener('input', updateEstimate);
+        updateEstimate();
+    </script>
+</body>
+</html>
