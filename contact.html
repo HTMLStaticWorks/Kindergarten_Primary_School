@@ -96,8 +96,10 @@
                 text-align: center;
             }
             .contact-info .d-flex.gap-4 {
+                flex-direction: column;
                 justify-content: center;
                 align-items: center;
+                gap: 12px !important;
             }
             .contact-info .d-flex.gap-4 > div {
                 text-align: center;
@@ -365,25 +367,25 @@
             <h6 class="text-uppercase tracking-widest text-gold mb-4 fw-bold">Our Location</h6>
             <h2 class="display-3 fw-bold mb-5">Main Campus</h2>
             <div class="row g-4 mt-2 justify-content-center">
-                <div class="col-md-4">
-                    <div class="p-5 h-100 rounded-4 shadow-sm location-card">
-                        <div class="mb-4 text-gold display-5"><i class="bi bi-geo-alt"></i></div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 p-lg-5 h-100 rounded-4 shadow-sm location-card">
+                        <div class="mb-3 text-gold display-6"><i class="bi bi-geo-alt"></i></div>
                         <h5 class="fw-bold mb-3 text-uppercase tracking-widest text-muted" style="font-size: 0.8rem;">Address</h5>
-                        <p class="fs-5 mb-0 fw-medium">123 Education Lane<br>Learning City, ED 12345</p>
+                        <p class="fs-6 mb-0 fw-medium">123 Education Lane<br>Learning City, ED 12345</p>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="p-5 h-100 rounded-4 shadow-sm location-card">
-                        <div class="mb-4 text-gold display-5"><i class="bi bi-telephone"></i></div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 p-lg-5 h-100 rounded-4 shadow-sm location-card">
+                        <div class="mb-3 text-gold display-6"><i class="bi bi-telephone"></i></div>
                         <h5 class="fw-bold mb-3 text-uppercase tracking-widest text-muted" style="font-size: 0.8rem;">Direct Line</h5>
-                        <p class="fs-4 mb-0 fw-bold text-gold">1-800-KID-STAR</p>
+                        <p class="fs-5 mb-0 fw-bold text-gold text-break">1-800-KID-STAR</p>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="p-5 h-100 rounded-4 shadow-sm location-card">
-                        <div class="mb-4 text-gold display-5"><i class="bi bi-envelope"></i></div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 p-lg-5 h-100 rounded-4 shadow-sm location-card">
+                        <div class="mb-3 text-gold display-6"><i class="bi bi-envelope"></i></div>
                         <h5 class="fw-bold mb-3 text-uppercase tracking-widest text-muted" style="font-size: 0.8rem;">Email Support</h5>
-                        <p class="fs-5 mb-0 fw-medium">admissions@littlestars.edu</p>
+                        <p class="fs-6 mb-0 fw-medium text-break">admissions@littlestars.edu</p>
                     </div>
                 </div>
             </div>
@@ -463,6 +465,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- Back to top -->
+    <div id="back-to-top" class="back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>

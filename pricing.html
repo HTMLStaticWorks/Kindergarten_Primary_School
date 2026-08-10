@@ -126,9 +126,10 @@
             margin-bottom: 80px !important;
         }
 
-        /* PRICING TOGGLE REFINEMENT */
         .pricing-toggle-wrap {
             display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: rgba(43, 29, 19, 0.05);
             padding: 6px;
             border-radius: 100px;
@@ -165,9 +166,14 @@
         }
 
         @media (max-width: 991px) {
+            .pricing-row {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 40px !important;
+            }
             .pricing-card.featured {
-                transform: scale(1.01);
-                margin: 20px 0;
+                transform: scale(1);
+                margin: 0 !important;
                 z-index: 1;
             }
             .feature-list {
@@ -185,6 +191,17 @@
             .feature-list li i {
                 flex-shrink: 0;
                 line-height: 1;
+            }
+        }
+        @media (max-width: 575px) {
+            .pricing-toggle-wrap {
+                padding: 4px;
+                gap: 4px;
+            }
+            .toggle-btn {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+                font-size: 0.8rem !important;
             }
         }
     </style>
@@ -262,8 +279,8 @@
                 <p class="mx-auto fs-5 text-white-50 mb-5" style="max-width: 650px;">Transparent, value-driven education that prioritizes your child's growth and well-being.</p>
                 <div class="d-flex justify-content-center mt-4">
                     <div class="pricing-toggle-wrap shadow-lg" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-color: rgba(255,255,255,0.1);">
-                        <button class="btn rounded-pill px-4 toggle-btn active">DOMESTIC</button>
-                        <button class="btn rounded-pill px-4 toggle-btn inactive" style="color: #FFF !important; border-color: rgba(255,255,255,0.2);">INTERNATIONAL</button>
+                        <button class="btn rounded-pill px-4 toggle-btn active d-flex align-items-center justify-content-center m-0">DOMESTIC</button>
+                        <button class="btn rounded-pill px-4 toggle-btn inactive d-flex align-items-center justify-content-center m-0" style="color: #FFF !important; border-color: rgba(255,255,255,0.2);">INTERNATIONAL</button>
                     </div>
                 </div>
             </div>
@@ -484,6 +501,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- Back to top -->
+    <div id="back-to-top" class="back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
