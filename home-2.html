@@ -151,6 +151,7 @@
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
+            align-items: center;
             opacity: 0;
             transform: translateY(20px);
             animation: heroFadeUp 0.6s ease-out 0.65s forwards;
@@ -159,7 +160,7 @@
         .btn-ls-primary {
             background-color: var(--ls-coral);
             color: #fff;
-            border: none;
+            border: 1.5px solid transparent;
             padding: 14px 32px;
             border-radius: 50px;
             font-weight: 600;
@@ -175,10 +176,22 @@
             color: #fff;
         }
         
+        .feature-card {
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: background 0.3s ease;
+        }
+        
+        [data-theme="dark"] .feature-card {
+            background: rgba(255,255,255,0.05);
+            box-shadow: none;
+            border-color: rgba(255,255,255,0.1) !important;
+        }
+        
         .btn-ls-secondary {
             background-color: transparent;
             color: var(--ls-navy);
-            border: 1.5px solid rgba(24, 32, 42, 0.2);
+            border: 1.5px solid rgba(24, 32, 42, 0.5);
             padding: 14px 32px;
             border-radius: 50px;
             font-weight: 600;
@@ -393,7 +406,7 @@
     <header>
         <div class="container header-container">
             <a href="index.html" class="brand-logo">
-                <i class="bi bi-backpack text-gold"></i>
+                <img src="assets/images/littlelogo.svg" alt="logo" class="brand-logo-img">
                 Little Stars
             </a>
             <nav class="nav-center">
@@ -429,7 +442,7 @@
         <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
             <i class="bi bi-x"></i>
         </button>
-        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-backpack text-gold"></i> Little Stars</a>
+        <a href="index.html" class="brand-logo mb-5"><img src="assets/images/littlelogo.svg" alt="logo" class="brand-logo-img"> Little Stars</a>
         
         <div class="offcanvas-links mb-5">
             <a href="index.html" class="offcanvas-link">Home</a>
@@ -600,20 +613,20 @@
         <div class="artisan-img-block">
             <img src="assets/images/home2_teacher_student.jpg" alt="Expert Teachers">
         </div>
-        <div class="artisan-text-block">
+        <div class="artisan-text-block pe-xl-5 pe-lg-4">
             <div class="d-flex flex-column gap-2 mb-4">
-                <div style="width: 40px; height: 2px; background: var(--primary-gold);"></div>
                 <h6 class="text-uppercase tracking-widest text-gold mb-0">Dedicated Staff</h6>
+                <div style="width: 40px; height: 2px; background: var(--primary-gold);"></div>
             </div>
             <h2 class="display-5 fw-semibold mb-4">Nurturing Care</h2>
 
             <p class="lead text-muted mb-5">Our teachers are more than educators; they are mentors who care deeply about the personal and academic growth of each student. We maintain low student-to-teacher ratios to ensure individualized attention.</p>
             <div class="d-flex flex-column gap-3 mb-5">
-                <div class="p-4 rounded-4 border border-light" style="background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);">
+                <div class="p-4 rounded-4 border border-light feature-card">
                     <h5 class="fw-bold mb-2">Certified Professionals</h5>
                     <p class="text-muted mb-0 small">Highly qualified educators with specialized training in early childhood development.</p>
                 </div>
-                <div class="p-4 rounded-4 border border-light" style="background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);">
+                <div class="p-4 rounded-4 border border-light feature-card">
                     <h5 class="fw-bold mb-2">Compassionate Approach</h5>
                     <p class="text-muted mb-0 small">A focus on empathy, respect, and positive reinforcement in every interaction.</p>
                 </div>
@@ -656,7 +669,7 @@
             <div class="row g-5">
                 <div class="col-lg-3 col-md-6 text-center text-lg-start">
                     <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
-                        <i class="bi bi-backpack text-gold"></i> Little Stars
+                        <img src="assets/images/littlelogo.svg" alt="logo" class="brand-logo-img"> Little Stars
                     </a>
                     <p class="text-muted">Dedicated to empowering the next generation through quality early education and a robust parent portal.</p>
                     <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">

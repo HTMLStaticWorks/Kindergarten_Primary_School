@@ -14,32 +14,88 @@
     <style>
         .contact-page { padding-top: 80px; padding-bottom: 100px; }
         .form-control:focus { border-color: var(--primary-gold); box-shadow: none; }
-        .contact-info { padding: 48px; border-radius: 20px; background: var(--secondary-brown); color: #fff; }
+        .contact-info {
+            padding: 48px;
+            border-radius: 20px;
+            background: #ffffff;
+            color: var(--text-color);
+            box-shadow: 0 10px 40px rgba(45, 49, 66, 0.1);
+            border: 1px solid rgba(45, 49, 66, 0.08);
+        }
 
-        /* Dark theme: form card & inputs */
+        /* Light mode: override hardcoded white text inside contact-info */
+        .contact-info h2,
+        .contact-info h6.text-white {
+            color: var(--text-color) !important;
+        }
+        .contact-info p.opacity-50 {
+            color: var(--text-muted) !important;
+            opacity: 1 !important;
+        }
+        .contact-info .btn-outline-light {
+            color: var(--text-color) !important;
+            border-color: rgba(45, 49, 66, 0.25) !important;
+        }
+        .contact-info .btn-outline-light:hover {
+            background: var(--text-color) !important;
+            color: #fff !important;
+        }
+
+        /* Dark theme: contact info panel — restore dark navy */
+        [data-theme="dark"] .contact-info {
+            background: #1e2030 !important;
+            color: #fff !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+            border-color: rgba(255,255,255,0.08) !important;
+        }
+        [data-theme="dark"] .contact-info h2,
+        [data-theme="dark"] .contact-info h6.text-white {
+            color: #fff !important;
+        }
+        [data-theme="dark"] .contact-info p.opacity-50 {
+            color: rgba(255,255,255,0.5) !important;
+        }
+        [data-theme="dark"] .contact-info .btn-outline-light {
+            color: #fff !important;
+            border-color: rgba(255,255,255,0.4) !important;
+        }
+
+        /* Form card: light & dark mode */
+        .form-message-card {
+            background: #ffffff;
+            border: 1px solid rgba(45, 49, 66, 0.1);
+        }
+        [data-theme="dark"] .form-message-card {
+            background: var(--card-bg) !important;
+            border-color: var(--border-color) !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3) !important;
+        }
+
+        /* Dark theme: form card & inputs (legacy — keep for specificity) */
         [data-theme="dark"] .contact-page .col-lg-7 > div {
-            background: #1A120D !important;
-            border-color: rgba(253, 239, 214, 0.12) !important;
+            background: var(--card-bg) !important;
+            border-color: var(--border-color) !important;
         }
         [data-theme="dark"] .contact-page h2 {
-            color: #FDEFD6 !important;
+            color: var(--text-color) !important;
         }
         [data-theme="dark"] .contact-page .form-label {
-            color: #C4AA94 !important;
+            color: var(--text-muted) !important;
         }
         [data-theme="dark"] .contact-page .form-control {
-            background-color: #251810 !important;
-            border-color: rgba(253, 239, 214, 0.15) !important;
-            color: #FDEFD6 !important;
+            background-color: var(--bg-color) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-color) !important;
         }
         [data-theme="dark"] .contact-page .form-control::placeholder {
-            color: rgba(253, 239, 214, 0.35) !important;
+            color: var(--text-muted) !important;
+            opacity: 0.6;
         }
         [data-theme="dark"] .contact-page .form-control:focus {
-            background-color: #2e1f14 !important;
+            background-color: var(--bg-color) !important;
             border-color: var(--primary-gold) !important;
-            color: #FDEFD6 !important;
-            box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.15) !important;
+            color: var(--text-color) !important;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2) !important;
         }
 
         @media (max-width: 767px) {
@@ -189,7 +245,7 @@
     <header>
         <div class="container header-container">
             <a href="index.html" class="brand-logo">
-                <i class="bi bi-backpack text-gold"></i>
+                <img src="assets/images/littlelogo.svg" alt="logo" class="brand-logo-img">
                 Little Stars
             </a>
             <nav class="nav-center">
@@ -225,7 +281,7 @@
         <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
             <i class="bi bi-x"></i>
         </button>
-        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-backpack text-gold"></i> Little Stars</a>
+        <a href="index.html" class="brand-logo mb-5"><img src="assets/images/littlelogo.svg" alt="logo" class="brand-logo-img"> Little Stars</a>
         
         <div class="offcanvas-links mb-5">
             <a href="index.html" class="offcanvas-link">Home</a>
@@ -295,7 +351,7 @@
                     </div>
                 </div>
                 <div class="col-lg-7 animate-on-scroll">
-                    <div class="p-5 rounded-4 shadow-sm h-100" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+                    <div class="p-5 rounded-4 shadow-sm h-100 form-message-card">
                         <h2 class="mb-5 h3">Send us a Message</h2>
                         <form action="#">
                             <div class="row gy-4">
@@ -424,7 +480,7 @@
             <div class="row g-5">
                 <div class="col-lg-3 col-md-6 text-center text-lg-start">
                     <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
-                        <i class="bi bi-backpack text-gold"></i> Little Stars
+                        <img src="assets/images/littlelogo.svg" alt="logo" class="brand-logo-img"> Little Stars
                     </a>
                     <p class="text-muted">Dedicated to empowering the next generation through quality early education and a robust parent portal.</p>
                     <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">

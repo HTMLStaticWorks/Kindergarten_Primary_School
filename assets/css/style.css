@@ -169,10 +169,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary:hover {
-    background-color: #d9a000;
+    background-color: #E66060;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(244, 180, 0, 0.3);
+    box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
     color: var(--secondary-brown);
+    border-color: transparent !important;
 }
 
 .btn-outline-light {
@@ -206,7 +207,7 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--primary-gold) !important;
     color: var(--secondary-brown) !important;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(244, 180, 0, 0.2);
+    box-shadow: 0 8px 24px rgba(255, 107, 107, 0.2);
 }
 
 .btn-secondary {
@@ -229,7 +230,10 @@ h1, h2, h3, h4, h5, h6 {
 /* Global Internal Hero (Services, Pricing, Gallery) */
 .internal-hero {
     position: relative;
-    padding: 180px 0 100px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    padding-top: 80px; /* offset for header */
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -290,10 +294,10 @@ header {
 .brand-logo {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
-    font-size: 20px;
+    font-size: 24px;
     color: var(--text-color);
     text-decoration: none;
     flex-shrink: 0;
@@ -425,7 +429,7 @@ header {
     right: 30px;
     width: 44px;
     height: 44px;
-    background: rgba(244, 180, 0, 0.1);
+    background: rgba(255, 107, 107, 0.1);
     border: none;
     border-radius: 12px;
     color: var(--primary-gold);
@@ -604,7 +608,7 @@ footer .form-control::placeholder {
     border-color: var(--primary-gold);
     color: var(--secondary-brown) !important;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(244, 180, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
 }
 
 .back-to-top {
@@ -621,7 +625,7 @@ footer .form-control::placeholder {
     color: var(--secondary-brown);
     font-size: 24px;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(244, 180, 0, 0.4);
+    box-shadow: 0 8px 24px rgba(255, 107, 107, 0.4);
     opacity: 0;
     visibility: hidden;
     transition: var(--transition-smooth);
@@ -697,9 +701,13 @@ main {
 [dir="rtl"] .offcanvas-menu.active {
     left: 0;
 }
-[dir="rtl"] .brand-logo i {
+[dir="rtl"] .brand-logo img {
     margin-left: 8px;
     margin-right: 0;
+}
+.brand-logo-img {
+    height: 48px;
+    width: auto;
 }
 [dir="rtl"] .ms-3 {
     margin-right: 1rem !important;
@@ -807,7 +815,7 @@ main {
 
 .auth-link:hover {
     color: var(--primary-gold) !important;
-    text-shadow: 0 0 10px rgba(244, 180, 0, 0.5);
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
     filter: brightness(1.2);
 }
 
@@ -990,8 +998,8 @@ main {
 }
 
 @keyframes flowLight {
-    from { filter: drop-shadow(0 0 20px rgba(244, 180, 0, 0.3)); }
-    to { filter: drop-shadow(0 0 50px rgba(244, 180, 0, 0.7)); }
+    from { filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.3)); }
+    to { filter: drop-shadow(0 0 50px rgba(255, 107, 107, 0.7)); }
 }
 
 /* --- HOME 2 UNIQUE SECTIONS DESIGN SYSTEM --- */
@@ -2140,6 +2148,7 @@ main {
         height: auto !important;
         min-height: auto !important;
     }
+}
 
 @media (max-width: 1199px) {
     .about-history-timeline {
@@ -2465,7 +2474,7 @@ main {
 .sweep-card:hover {
     transform: translateY(-10px);
     background-position: bottom !important;
-    box-shadow: 0 20px 40px rgba(244, 180, 0, 0.2) !important;
+    box-shadow: 0 20px 40px rgba(255, 107, 107, 0.2) !important;
     border-color: var(--primary-gold) !important;
     color: #18202A !important;
 }
